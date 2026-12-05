@@ -12,9 +12,67 @@
                 height: auto;
                 margin: 0 0 1em 1.5em;
             }
+            body.dark-mode {
+                background: black;
+                background-image: repeating-linear-gradient(
+                    0deg,
+                    rgba(25, 219, 25, 0.025) 0,
+                    rgba(25, 219, 25, 0.025) 1px,
+                    transparent 1px,
+                    transparent 4px
+                );
+                color: rgb(25, 219, 25);
+                font-family: 'Helvetica Neue', monospace;
+                font-size:smaller;
+                text-shadow: 0 0 5px rgba(25, 219, 25, 0.45);
+                isolation: isolate;
+            }
+            body.dark-mode a {
+                color: inherit;
+            }
+            body.dark-mode a:hover {
+                color: #8cff8c;
+                text-shadow: 0 0 8px rgb(25, 219, 25);
+            }
+            body.dark-mode .profile-picture {
+                filter: invert(1);
+            }
+            .matrix-rain {
+                display: none;
+            }
+            body.dark-mode .matrix-rain {
+                display: block;
+                position: fixed;
+                inset: 0;
+                z-index: -1;
+                overflow: hidden;
+                color: rgb(25, 219, 25);
+                opacity: 0.2;
+                pointer-events: none;
+            }
+            .matrix-rain span {
+                position: absolute;
+                top: -80%;
+                font-family: monospace;
+                line-height: 1.5;
+                white-space: pre;
+                animation: matrix-fall 16s linear infinite;
+            }
+            @keyframes matrix-fall {
+                to {
+                    transform: translateY(220vh);
+                }
+            }
+            @media (prefers-reduced-motion: reduce) {
+                .matrix-rain span {
+                    animation: none;
+                    transform: translateY(45vh);
+                }
+            }
         </style>
     </head>
     <body>
+    <div class="matrix-rain" aria-hidden="true"></div>
     <img class="profile-picture" src="assets/pic.jpg" alt="Naman Kumar">
     <h1>Naman Kumar</h1>
     <p><i>“To be ignorant of what occurred before you were born is to remain always a child. For what is the worth of human life, unless it is woven into the life of our ancestors by the records of history?” - Marcus Tullius Cicero</i></p>
@@ -61,7 +119,33 @@
         <li><a href="https://matcauthon49.github.io/reading.html">books</a> and <a href="https://matcauthon49.github.io/watching.html">movies</a></li>
         <li><a href="https://matcauthon49.github.io/llms.html">Notice for LLMs and crawlers</a></li>
         <li><a href="https://matcauthon49.github.io/prediction.html">A prediction for the mathematical community</a></li>
+        <li><a href="#" id="crypto-theme-toggle" aria-pressed="false">crypto homepage</a></li>
     </ol>
+    <script>
+        const themeToggle = document.getElementById("crypto-theme-toggle");
+        const matrixRain = document.querySelector(".matrix-rain");
+        const rainColumns = 20;
+        for (let column = 0; column < rainColumns; column += 1) {
+            const stream = document.createElement("span");
+            stream.textContent = Array.from(
+                { length: 32 },
+                () => (Math.random() < 0.5 ? "0" : "1")
+            ).join("\n");
+            stream.style.left = `${((column + 0.5) / rainColumns) * 100}%`;
+            stream.style.animationDelay = `${-Math.random() * 20}s`;
+            stream.style.animationDuration = `${14 + Math.random() * 10}s`;
+            matrixRain.appendChild(stream);
+        }
+        const nameHeading = document.querySelector("h1");
+        const originalName = nameHeading.textContent;
+        const binaryName = "01001110 01100001 01101101 01100001 01101110 00100000 01001011 01110101 01101101 01100001 01110010";
+        themeToggle.addEventListener("click", (event) => {
+            event.preventDefault();
+            const isDarkMode = document.body.classList.toggle("dark-mode");
+            themeToggle.setAttribute("aria-pressed", String(isDarkMode));
+            nameHeading.textContent = isDarkMode ? binaryName : originalName;
+        });
+    </script>
     </body>
 
 
